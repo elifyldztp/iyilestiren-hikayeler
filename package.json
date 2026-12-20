@@ -1,0 +1,19 @@
+{
+  "name": "iyilestiren-hikayeler",
+  "version": "1.0.0",
+  "private": true,
+  "description": "İyileştiren Hikayeler – sesli, resimli hikaye uygulaması",
+  "type": "module",
+  "scripts": {
+    "baslat": "node araclar/sunucu.mjs",
+    "hikaye-ekle": "node araclar/hikaye-ekle.mjs",
+    "karekod": "node araclar/karekod.mjs",
+    "meshy-kirp": "node araclar/meshy-kirp.mjs"
+  },
+  "devDependencies": {
+    "pdfjs-dist": "^4.10.38",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.34.0",
+    "three": "^0.187.0"
+  }
+}

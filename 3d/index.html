@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>İyileştiren Hikayeler 3D</title>
+  <meta name="theme-color" content="#16142e">
+  <link rel="icon" href="../ikonlar/ikon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --gece: #16142e; --yazi: #f7efe3; --soluk: #b9b2d3; --vurgu: #ffb36b; --vurgu-koyu: #f2924a; --kart: rgba(28, 24, 62, .82); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: var(--gece); color: var(--yazi); font-family: 'Nunito', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+    button:disabled { opacity: .35; cursor: default; }
+    #tuval { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+    .ust { position: fixed; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 10px; padding: calc(10px + env(safe-area-inset-top)) 12px 10px; pointer-events: none; }
+    .ust > * { pointer-events: auto; }
+    .yuvarlak { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--kart); backdrop-filter: blur(10px); box-shadow: 0 6px 18px -8px #0008; }
+    .ust .bilgi { background: var(--kart); backdrop-filter: blur(10px); border-radius: 22px; padding: 6px 16px; min-width: 0; }
+    .ust h1 { font-family: 'Fraunces', serif; font-size: 15px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ust small { color: var(--vurgu); font-weight: 800; font-size: 12px; }
+
+    .alt { position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(640px, calc(100% - 20px)); background: var(--kart); backdrop-filter: blur(14px); border-radius: 22px; padding: 12px 14px; box-shadow: 0 18px 40px -18px #000a; }
+    #metin { max-height: 22vh; overflow-y: auto; font-size: 16px; line-height: 1.5; padding: 0 4px 8px; transition: max-height .3s; }
+    .metin-kapali #metin { max-height: 0; padding: 0; }
+    #metin p { margin: 0 0 6px; }
+    #metin .c { border-radius: 6px; padding: 1px 2px; transition: background .2s, color .2s; cursor: pointer; }
+    #metin .c.aktif { background: var(--vurgu); color: #2a1a0c; }
+    .dugmeler { display: flex; align-items: center; justify-content: center; gap: 14px; }
+    .dugmeler .yuvarlak { background: rgba(255,255,255,.08); }
+    #dinle { width: 58px; height: 58px; background: linear-gradient(135deg, var(--vurgu), var(--vurgu-koyu)); color: #2a1a0c; }
+    #dinle .dur { display: none; } #dinle.caliyor .dur { display: block; } #dinle.caliyor .oyna { display: none; }
+
+    #ipucu { position: fixed; top: calc(70px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); background: var(--kart); padding: 6px 14px; border-radius: 20px; font-size: 13px; color: var(--soluk); transition: opacity .5s; pointer-events: none; white-space: nowrap; }
+    .gizli { opacity: 0 !important; pointer-events: none !important; }
+    #yukleniyor[hidden] { display: none; }
+    #yukleniyor { position: fixed; inset: 0; display: grid; place-items: center; pointer-events: none; font-weight: 800; color: var(--soluk); }
+
+    #karsilama { position: fixed; inset: 0; display: grid; place-items: center; background: radial-gradient(900px 600px at 70% -10%, #3a2f6e, transparent 60%), rgba(22, 20, 46, .92); transition: opacity .5s; z-index: 5; padding: 24px; }
+    .kart { text-align: center; max-width: 360px; }
+    .kart img { width: 100%; border-radius: 18px; box-shadow: 0 18px 40px -14px #000c; margin-bottom: 18px; }
+    .kart h2 { font-family: 'Fraunces', serif; margin: 0 0 6px; font-size: 22px; }
+    .kart p { color: var(--soluk); margin: 0 0 20px; }
+    #basla { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border-radius: 30px; font-weight: 800; font-size: 18px; background: linear-gradient(135deg, var(--vurgu), var(--vurgu-koyu)); color: #2a1a0c; box-shadow: 0 10px 26px -10px var(--vurgu-koyu); }
+  </style>
+  <script type="importmap">
+    { "imports": { "three": "./lib/three.module.js", "three/addons/": "./lib/addons/" } }
+  </script>
+</head>
+<body>
+  <canvas id="tuval"></canvas>
+
+  <header class="ust">
+    <a id="geri" class="yuvarlak" aria-label="Uygulamaya dön" href="../index.html">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <div class="bilgi"><h1 id="hikayeBaslik">İyileştiren Hikayeler</h1><small id="sahneNo"></small></div>
+  </header>
+
+  <div id="ipucu">👆 Parmağınla çevir, iki parmakla yakınlaştır</div>
+  <div id="yukleniyor">Sahne hazırlanıyor…</div>
+
+  <section class="alt">
+    <div id="metin" aria-live="polite"></div>
+    <div class="dugmeler">
+      <button id="metinAc" class="yuvarlak" aria-label="Metni göster / gizle">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg>
+      </button>
+      <button id="onceki" class="yuvarlak" aria-label="Önceki sahne">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>
+      </button>
+      <button id="dinle" class="yuvarlak" aria-label="Dinle">
+        <svg class="oyna" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>
+        <svg class="dur" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+      </button>
+      <button id="sonraki" class="yuvarlak" aria-label="Sonraki sahne">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>
+      </button>
+      <button id="tekrar" class="yuvarlak" aria-label="Sahneyi baştan oynat">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <div id="karsilama">
+    <div class="kart">
+      <img id="baslaKapak" alt="">
+      <h2 id="baslaBaslik">İyileştiren Hikayeler</h2>
+      <p>Hikâye canlanıyor! Sesli dinle, sahneyi parmağınla çevir.</p>
+      <button id="basla">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>
+        3D İzle
+      </button>
+    </div>
+  </div>
+
+  <script src="../js/hikayeler.js"></script>
+  <script type="module" src="sahne.js"></script>
+</body>
+</html>

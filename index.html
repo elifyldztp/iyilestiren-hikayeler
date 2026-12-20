@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>İyileştiren Hikayeler</title>
+  <meta name="description" content="Kalbe dokunan, iyileştiren sesli hikâyeler.">
+  <meta name="theme-color" content="#16142e">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="ikonlar/ikon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="ikonlar/ikon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+  <div class="yildizlar" aria-hidden="true"></div>
+
+  <main id="ekran" tabindex="-1"></main>
+
+  <!-- Mini oynatıcı -->
+  <div id="mini" class="mini" hidden>
+    <button class="mini-ac" id="miniAc" aria-label="Oynatıcıyı aç">
+      <img id="miniKapak" alt="">
+      <span class="mini-yazi">
+        <strong id="miniBaslik"></strong>
+        <small id="miniAlt"></small>
+      </span>
+    </button>
+    <button class="ikon-dugme buyuk" id="miniOynat" aria-label="Oynat"></button>
+    <div class="mini-ilerleme"><span id="miniCubuk"></span></div>
+  </div>
+
+  <!-- Alt menü -->
+  <nav class="altmenu" id="altmenu" aria-label="Ana menü">
+    <a href="#/" data-sekme="kesfet"><i data-ikon="ev"></i><span>Keşfet</span></a>
+    <a href="#/kitapligim" data-sekme="kitapligim"><i data-ikon="kitap"></i><span>Kitaplığım</span></a>
+    <a href="#/ayarlar" data-sekme="ayarlar"><i data-ikon="ayar"></i><span>Ayarlar</span></a>
+  </nav>
+
+  <!-- Tam ekran oynatıcı -->
+  <section id="oynatici" class="oynatici" aria-label="Oynatıcı" hidden>
+    <div class="oy-arka" id="oyArka"></div>
+    <header class="oy-ust">
+      <button class="ikon-dugme" id="oyKapat" aria-label="Oynatıcıyı küçült"><i data-ikon="asagi"></i></button>
+      <div class="oy-ust-yazi">
+        <small>Şimdi dinleniyor · <span id="oySayfaNo"></span></small>
+        <strong id="oyBaslik"></strong>
+      </div>
+      <button class="ikon-dugme" id="oyMetinDugme" aria-label="Metni göster/gizle" aria-pressed="true"><i data-ikon="metin"></i></button>
+    </header>
+
+    <div class="oy-govde">
+      <figure class="oy-resim" id="oyResimKutu">
+        <img id="oyResim" alt="">
+        <video id="oyVideo" muted playsinline preload="auto" aria-hidden="true"></video>
+      </figure>
+      <div class="oy-metin" id="oyMetin" aria-live="off"></div>
+    </div>
+
+    <div class="oy-alt">
+      <div class="oy-serit" id="oySerit" aria-label="Sayfalar"></div>
+      <div class="oy-zaman">
+        <input type="range" id="oyKaydirici" min="0" max="100" value="0" aria-label="Hikayede ilerle">
+        <div class="oy-zaman-yazi"><span id="oyGecen">0:00</span><span id="oyKalan">-0:00</span></div>
+      </div>
+      <div class="oy-kontroller">
+        <button class="ikon-dugme" id="oyOncekiSayfa" aria-label="Önceki sayfa"><i data-ikon="onceki"></i></button>
+        <button class="ikon-dugme" id="oyGeri" aria-label="Önceki cümle"><i data-ikon="geri"></i></button>
+        <button class="oynat-dugme" id="oyOynat" aria-label="Oynat"></button>
+        <button class="ikon-dugme" id="oyIleri" aria-label="Sonraki cümle"><i data-ikon="ileri"></i></button>
+        <button class="ikon-dugme" id="oySonrakiSayfa" aria-label="Sonraki sayfa"><i data-ikon="sonraki"></i></button>
+      </div>
+      <div class="oy-araclar">
+        <button class="arac" id="oyHiz"><i data-ikon="hiz"></i><span>1×</span></button>
+        <button class="arac" id="oyUyku"><i data-ikon="ay"></i><span>Uyku</span></button>
+        <span class="arac aktif" id="oyAnlatici"><i data-ikon="mikrofon"></i><span>Seslendiren</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alttan açılan seçim penceresi -->
+  <div class="perde" id="perde" hidden></div>
+  <div class="sayfa-alt" id="secim" role="dialog" aria-modal="true" hidden>
+    <div class="tutamak"></div>
+    <h3 id="secimBaslik"></h3>
+    <div id="secimIcerik"></div>
+  </div>
+
+  <div class="bildirim" id="bildirim" role="status" aria-live="polite"></div>
+
+  <script src="js/hikayeler.js"></script>
+  <script src="js/uygulama.js"></script>
+</body>
+</html>

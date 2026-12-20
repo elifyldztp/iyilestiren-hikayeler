@@ -1,0 +1,11 @@
+node_modules/
+meshy/
+.claude/
+
+# Çalışma notları ve ham / deneme videoları sitede yayınlanmaz
+3D-ILERLEME.md
+video/*.html
+video/*.js
+video/minik-eller/flow/
+video/minik-eller/sayfa-02.mp4
+video/minik-eller/sayfa-02-ham.mp4

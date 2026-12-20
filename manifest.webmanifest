@@ -1,0 +1,16 @@
+{
+  "name": "İyileştiren Hikayeler",
+  "short_name": "Hikayeler",
+  "description": "Kalbe dokunan, iyileştiren sesli hikâyeler.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#16142e",
+  "theme_color": "#16142e",
+  "icons": [
+    { "src": "ikonlar/ikon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikonlar/ikon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "ikonlar/ikon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
