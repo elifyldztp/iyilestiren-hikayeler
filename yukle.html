@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kahraman sen ol – İyileştiren Hikayeler</title>
+  <meta name="theme-color" content="#16142e">
+  <link rel="icon" href="ikonlar/ikon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/stil.css">
+  <style>
+    .yukle { max-width: 520px; margin: 0 auto; padding: 22px 18px 40px; }
+    .yukle .giris-kart { text-align: center; }
+    .yukle .ipuclari { text-align: left; margin: 0 0 18px; padding: 12px 16px 12px 34px; border-radius: 14px; background: rgba(255, 255, 255, .05); color: var(--soluk); font-size: .92rem; }
+    .yukle .ipuclari li + li { margin-top: 4px; }
+    .yukle .secim-dugmeleri { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .yukle .secim-dugmeleri .dugme { justify-content: center; }
+    .yukle .onizleme { width: 200px; height: 200px; margin: 0 auto 16px; border-radius: 50%; overflow: hidden; border: 4px solid var(--vurgu); box-shadow: var(--golge); }
+    .yukle .onizleme img { width: 100%; height: 100%; object-fit: cover; }
+    .yukle .onay { display: flex; gap: 12px; text-align: left; align-items: flex-start; padding: 14px; margin-bottom: 18px; border-radius: 14px; background: rgba(143, 214, 180, .08); border: 1px solid rgba(143, 214, 180, .25); color: #cfeee0; font-size: .9rem; cursor: pointer; }
+    .yukle .onay input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--vurgu); flex: none; }
+    .yukle .gonder { width: 100%; justify-content: center; }
+    .yukle .hata { color: #ffb4c0; margin: 12px 0 0; }
+    .yukle .basari svg { width: 64px; height: 64px; color: var(--yesil); margin: 0 auto 8px; display: block; }
+  </style>
+</head>
+<body>
+  <div class="yildizlar" aria-hidden="true"></div>
+  <main class="yukle">
+    <div class="giris-kart" id="kart">
+      <img class="giris-logo" src="ikonlar/ikon-192.png" alt="">
+      <h1 id="baslik">Kahraman sen ol!</h1>
+      <p>Bir fotoğraf yükle; hikâyelerin kahramanı sana benzeyen, üç boyutlu bir çocuk karakteri olsun.</p>
+
+      <div id="adim">
+        <ul class="ipuclari">
+          <li>Yüz önden ve net görünsün, iyi ışıkta çekilsin.</li>
+          <li>Fotoğrafta yalnızca çocuk olsun.</li>
+          <li>Güneş gözlüğü, şapka ve maske olmasın.</li>
+        </ul>
+        <div class="onizleme" id="onizleme" hidden><img id="onizlemeResim" alt="Seçilen fotoğraf"></div>
+        <div class="secim-dugmeleri">
+          <label class="dugme ikincil">📷 Fotoğraf çek<input type="file" accept="image/*" capture="user" hidden data-dosya></label>
+          <label class="dugme ikincil">🖼️ Galeriden seç<input type="file" accept="image/*" hidden data-dosya></label>
+        </div>
+        <label class="onay"><input type="checkbox" id="onay">
+          <span>Çocuğun velisi olarak bu fotoğrafın yalnızca hikâye karakteri oluşturmak için Google’ın Gemini yapay zekâ servisine gönderilmesine izin veriyorum. Fotoğraf bu bilgisayarda saklanır ve uygulamanın Ayarlar bölümünden istenildiğinde silinebilir.</span></label>
+        <button class="dugme ana gonder" id="gonder" disabled>Fotoğrafı gönder</button>
+        <p class="hata" id="hata" hidden></p>
+      </div>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const p = new URLSearchParams(location.hash.slice(1));
+      const kimlik = p.get('k') || '';
+      const ad = p.get('ad') || '';
+      const $ = (s) => document.querySelector(s);
+      let resim = null;
+
+      if (!/^[a-f0-9]{16,40}$/.test(kimlik)) {
+        $('#adim').innerHTML = '<p class="hata">Bu bağlantı geçersiz. Lütfen uygulamadaki karekodu yeniden okutun.</p>';
+        return;
+      }
+      if (ad) $('#baslik').textContent = `${ad}, kahraman sen ol!`;
+
+      const hazirMi = () => { $('#gonder').disabled = !(resim && $('#onay').checked); };
+      $('#onay').addEventListener('change', hazirMi);
+
+      // Fotoğrafı telefonda küçült (yükleme hızlı olsun) ve yönünü düzelt
+      async function kucult(dosya) {
+        const bmp = await createImageBitmap(dosya, { imageOrientation: 'from-image' });
+        const o = Math.min(1, 1280 / Math.max(bmp.width, bmp.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(bmp.width * o); c.height = Math.round(bmp.height * o);
+        c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+        return new Promise((coz) => c.toBlob(coz, 'image/jpeg', 0.9));
+      }
+
+      document.querySelectorAll('[data-dosya]').forEach((g) => g.addEventListener('change', async () => {
+        const f = g.files[0];
+        g.value = '';
+        if (!f) return;
+        $('#hata').hidden = true;
+        try { resim = await kucult(f); } catch { resim = f; }
+        $('#onizlemeResim').src = URL.createObjectURL(resim);
+        $('#onizleme').hidden = false;
+        hazirMi();
+      }));
+
+      $('#gonder').addEventListener('click', async () => {
+        const d = $('#gonder');
+        d.disabled = true; d.textContent = 'Gönderiliyor…';
+        try {
+          const y = await fetch(`api/foto/${kimlik}`, {
+            method: 'POST', body: resim,
+            headers: { 'Content-Type': resim.type || 'image/jpeg', 'X-Veli-Onayi': 'evet', 'X-Ad': encodeURIComponent(ad) },
+          });
+          const v = await y.json().catch(() => ({}));
+          if (!y.ok) throw new Error(v.hata || 'Yüklenemedi');
+          $('#kart').innerHTML = `<div class="basari"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7 12 3.5 3.5L17 9"/></svg>
+            <h1>Harika!</h1><p>Fotoğrafın geldi. Kahramanın hazırlanıyor; büyük ekrandan takip edebilirsin. Bu sayfayı kapatabilirsin.</p></div>`;
+        } catch (e) {
+          $('#hata').textContent = e.message === 'Failed to fetch' ? 'Bilgisayara ulaşılamadı. Telefonun bilgisayarla aynı Wi-Fi ağında olduğundan emin olun.' : e.message;
+          $('#hata').hidden = false;
+          d.textContent = 'Fotoğrafı gönder'; hazirMi();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

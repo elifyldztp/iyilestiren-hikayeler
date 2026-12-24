@@ -2,8 +2,18 @@ node_modules/
 meshy/
 .claude/
 
-# Çalışma notları ve ham / deneme videoları sitede yayınlanmaz
+# KİŞİSEL / GİZLİ: çocuk fotoğrafları, anahtarlar, ses örnekleri. Depo herkese açık, bunlar asla eklenmez
+gizli/
+kisisel/
+kahraman-elle/
+ses-klonlama/
+*anahtar*.txt
+
+# Çalışma notları, üretilen site, ham / deneme videoları
+PROJE-GUNLUGU.md
 3D-ILERLEME.md
+yayin/
+filmler/
 video/*.html
 video/*.js
 video/minik-eller/flow/
