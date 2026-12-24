@@ -1,6 +1,6 @@
 // İyileştiren Hikayeler – çevrimdışı önbellek.
 // Önce ağ, olmazsa önbellek: yeni eklenen hikayeler hemen görünür, internet yokken de uygulama açılır.
-const ONBELLEK = 'ih-v6';
+const ONBELLEK = 'ih-v7';
 const TEMEL = ['./', 'index.html', 'css/stil.css', 'js/uygulama.js', 'js/hikayeler.js', 'manifest.webmanifest', 'ikonlar/ikon.svg', 'ikonlar/ikon-192.png'];
 
 self.addEventListener('install', (e) => {

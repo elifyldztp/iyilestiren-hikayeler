@@ -30,6 +30,7 @@
     ileri: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
     hiz: '<path d="M12 14 16 9"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/>',
     ay: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+    tahta: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21l4-4 4 4"/>',
     mikrofon: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10a7 7 0 0 1-14 0M12 17v4M8 21h8"/>',
     oynat: '<path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z" fill="currentColor" stroke="none"/>',
     duraklat: '<rect x="6" y="4" width="4.5" height="16" rx="1.2" fill="currentColor" stroke="none"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.2" fill="currentColor" stroke="none"/>',
@@ -297,7 +298,32 @@
     $('#oyMetinDugme').setAttribute('aria-pressed', String(Durum.ayar.metin));
     setTimeout(() => { vurgula(); seritiOrtala(); }, 50);
   }
+  /* ---------- Tahta görünümü ---------- */
+  let dugmeSayaci = null;
+  function dugmeleriGoster() {
+    clearTimeout(dugmeSayaci);
+    oy.kok.classList.remove('dugmesiz');
+    if (!oy.kok.classList.contains('tahta')) return;
+    dugmeSayaci = setTimeout(() => {
+      if (P.caliyor && $('#secim').hidden) oy.kok.classList.add('dugmesiz'); else dugmeleriGoster();
+    }, 3000);
+  }
+  function tahtaKoy(acik) {
+    if (oy.kok.classList.contains('tahta') === acik) return;
+    oy.kok.classList.toggle('tahta', acik);
+    $('#oyTahta').classList.toggle('aktif', acik);
+    $('#oyTahta').setAttribute('aria-pressed', String(acik));
+    $('#oyTahta span').textContent = acik ? 'Tahtadan çık' : 'Tahta görünümü';
+    if (acik) document.documentElement.requestFullscreen?.().catch(() => { /* tam ekran izni yoksa pencere içinde kalır */ });
+    else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    dugmeleriGoster();
+  }
+  $('#oyTahta').addEventListener('click', () => tahtaKoy(!oy.kok.classList.contains('tahta')));
+  ['pointermove', 'pointerdown', 'focusin'].forEach((o) => oy.kok.addEventListener(o, dugmeleriGoster));
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) tahtaKoy(false); });
+
   function oynaticiyiKapat() {
+    tahtaKoy(false);
     oy.kok.hidden = true;
     document.body.classList.remove('kilitli');
     if (P.hikaye) $('#mini').hidden = false;
@@ -502,7 +528,7 @@
     if (e.code === 'Space') { e.preventDefault(); oynatDurdur(); }
     else if (e.key === 'ArrowRight') cumleAdim(1);
     else if (e.key === 'ArrowLeft') cumleAdim(-1);
-    else if (e.key === 'Escape') oynaticiyiKapat();
+    else if (e.key === 'Escape') { if (oy.kok.classList.contains('tahta')) tahtaKoy(false); else oynaticiyiKapat(); }
   });
 
   /* ---------- Alttan açılan seçim penceresi ---------- */
@@ -726,7 +752,7 @@
     else kesfetCiz();
   }
   window.addEventListener('hashchange', () => {
-    if (!oy.kok.hidden) { oy.kok.hidden = true; document.body.classList.remove('kilitli'); if (P.hikaye) $('#mini').hidden = false; }
+    if (!oy.kok.hidden) { tahtaKoy(false); oy.kok.hidden = true; document.body.classList.remove('kilitli'); if (P.hikaye) $('#mini').hidden = false; }
     rotaCiz();
     window.scrollTo(0, 0);
   });

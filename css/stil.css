@@ -242,7 +242,7 @@ button.cip.secili { background: var(--vurgu); color: #2a1a08; border-color: tran
 
 /* Tam ekran oynatıcı */
 .oynatici {
-  position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: var(--gece); overflow: hidden;
+  position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: var(--gece); overflow: hidden; overflow: clip;
   animation: acil .35s cubic-bezier(.2, .8, .2, 1);
 }
 @keyframes acil { from { transform: translateY(40px); opacity: 0; } }
@@ -307,6 +307,26 @@ button.arac:hover { background: rgba(255, 255, 255, .12); color: var(--yazi); }
 .arac.aktif { color: var(--vurgu); border-color: rgba(255, 179, 107, .4); }
 .arac svg.ik { width: 18px; height: 18px; }
 
+/* Tahta görünümü: resim ekranı doldurur, okunan cümle altta büyük yazılır, düğmeler dokununca gelir */
+.oynatici.tahta { background: #100e22; }
+.oynatici.tahta .oy-arka { filter: blur(50px) brightness(.25); }
+.oynatici.tahta .oy-govde { flex-direction: column; gap: 0; padding: 0; max-width: none; }
+.oynatici.tahta .oy-resim { flex: 1; width: 100%; height: auto; min-height: 0; max-height: none; }
+.oynatici.tahta .oy-resim img, .oynatici.tahta .oy-resim video { width: 100%; height: 100%; max-height: none; border-radius: 0; box-shadow: none; }
+.oynatici.tahta .oy-metin {
+  flex: none; width: 100%; height: 18vh; padding: 0 4vw; overflow: hidden; display: grid; place-content: center; text-align: center;
+  font-size: min(2.35vw, 4.3vh); line-height: 1.3; mask-image: none;
+}
+.oynatici.tahta.metinsiz .oy-metin { display: none; }
+.oynatici.tahta .oy-metin p { margin: 0; }
+.oynatici.tahta .oy-metin p:not(:has(.c.simdi)), .oynatici.tahta .oy-metin .c:not(.simdi) { display: none; }
+.oynatici.tahta .oy-metin .c.simdi { background: none; box-shadow: none; }
+.oynatici.tahta .oy-ust, .oynatici.tahta .oy-alt { position: absolute; left: 0; right: 0; z-index: 3; max-width: none; transition: opacity .35s, visibility .35s; }
+.oynatici.tahta .oy-ust { top: 0; padding-bottom: 24px; background: linear-gradient(180deg, rgba(16, 14, 34, .9), transparent); }
+.oynatici.tahta .oy-alt { bottom: 0; padding-left: max(20px, calc(50% - 410px)); padding-right: max(20px, calc(50% - 410px)); padding-top: 14px; background: rgba(16, 14, 34, .92); }
+.oynatici.tahta.dugmesiz { cursor: none; }
+.oynatici.tahta.dugmesiz .oy-ust, .oynatici.tahta.dugmesiz .oy-alt { opacity: 0; visibility: hidden; }
+
 /* Hikaye bitti */
 .bitti {
   position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; z-index: 5;
@@ -341,6 +361,7 @@ button.arac:hover { background: rgba(255, 255, 255, .12); color: var(--yazi); }
   background: #fff7ec; color: #2a1a08; font-weight: 700; box-shadow: var(--golge); transition: transform .35s cubic-bezier(.2, .8, .2, 1);
   max-width: calc(100% - 30px); text-align: center;
 }
+.bildirim:not(.goster) { opacity: 0; pointer-events: none; }
 .bildirim.goster { transform: translate(-50%, 0); }
 
 /* Mobil */
