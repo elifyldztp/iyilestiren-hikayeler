@@ -1,7 +1,7 @@
 // İyileştiren Hikayeler – çevrimdışı önbellek.
 // Önce ağ, olmazsa önbellek: yeni eklenen hikayeler hemen görünür, internet / sunucu yokken de uygulama açılır.
 // Ses dosyaları da önbelleğe alınır; böylece sunucu kapalıyken de hikayeler dinlenebilir.
-const ONBELLEK = 'ih-v20';
+const ONBELLEK = 'ih-v21';
 const TEMEL = ['./', 'index.html', 'css/stil.css', 'js/uygulama.js', 'js/hikayeler.js', 'manifest.webmanifest', 'ikonlar/ikon.svg', 'ikonlar/ikon-192.png'];
 
 // Hikaye verisindeki tüm resim ve ses dosyalarını bul

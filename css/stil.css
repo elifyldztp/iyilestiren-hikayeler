@@ -394,7 +394,7 @@ button.arac:hover { background: rgba(255, 255, 255, .12); color: var(--yazi); }
 }
 .oynatici.tahta.metinsiz .oy-metin { display: none; }
 .oynatici.tahta .oy-metin p { margin: 0; }
-.oynatici.tahta .oy-metin p:not(:has(.c.simdi)), .oynatici.tahta .oy-metin .c:not(.simdi) { display: none; }
+.oynatici.tahta .oy-metin .c:not(.simdi) { display: none; }
 .oynatici.tahta .oy-metin .c.simdi { background: none; box-shadow: none; }
 .oynatici.tahta .oy-ust, .oynatici.tahta .oy-alt { position: absolute; left: 0; right: 0; z-index: 3; max-width: none; transition: opacity .35s, visibility .35s; }
 .oynatici.tahta .oy-ust { top: 0; padding-bottom: 24px; background: linear-gradient(180deg, rgba(16, 14, 34, .9), transparent); }
