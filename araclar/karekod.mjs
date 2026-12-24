@@ -11,19 +11,21 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 
-// Sitenin yayındaki adresi (GitHub Pages). Değişirse burayı ya da --adres seçeneğini kullan.
-const VARSAYILAN_ADRES = 'https://elifyldztp.github.io/iyilestiren-hikayeler/';
+// Sitenin yayındaki adresi (Firebase; okul tahtasında github.io açılmıyor). Değişirse burayı ya da --adres seçeneğini kullan.
+const VARSAYILAN_ADRES = 'https://iyilestiren-hikayeler.web.app/';
 
 const arg = process.argv.slice(2);
 const adresIndeks = arg.indexOf('--adres');
 let ADRES = adresIndeks >= 0 ? arg[adresIndeks + 1] : VARSAYILAN_ADRES;
 if (!ADRES.endsWith('/')) ADRES += '/';
-const secilen = arg.filter((a, i) => !a.startsWith('--') && i !== adresIndeks + 1);
+const secilen = arg.filter((a, i) => !a.startsWith('--') && (adresIndeks < 0 || i !== adresIndeks + 1));
 
 // js/hikayeler.js dosyasını oku (window.HIKAYELER)
 const pencere = {};
 vm.runInNewContext(fs.readFileSync('js/hikayeler.js', 'utf8'), { window: pencere });
-const hikayeler = pencere.HIKAYELER.filter((h) => !secilen.length || secilen.includes(h.id));
+// Yalnız 3D sahnesi hazır hikâyeler: sahnesi olmayanın karekodu boş sayfaya gider
+const sahneler = fs.readFileSync('3d/sahneler.js', 'utf8');
+const hikayeler = pencere.HIKAYELER.filter((h) => sahneler.includes(`'${h.id}': {`) && (!secilen.length || secilen.includes(h.id)));
 
 const kacis = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
