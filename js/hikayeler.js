@@ -144,6 +144,7 @@ window.HIKAYELER = [
           "— O zaman ben de ellerime iyi bakacağım. Çünkü onlar benim en iyi yardımcılarım!"
         ],
         "ses": "hikayeler/minik-eller/ses/sayfa-05.m4a",
+        "video": "video/minik-eller/sayfa-05-flow.mp4",
         "sesZaman": [
           0,
           3.2,
