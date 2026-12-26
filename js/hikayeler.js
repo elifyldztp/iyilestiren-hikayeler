@@ -169,7 +169,7 @@ window.HIKAYELER = [
           "Yusufi arkadaşının düşen kalemlerini toplamış. Bir başka arkadaşının montunu giymesine yardım etmiş. Bahçedeki küçük bir çiçeğe su vermiş. Sonra ellerini incelemiş ve kendi kendine şöyle demiş:",
           "“Benim ellerim sevgi vermek, güzellikler yapmak ve iyiliklere dokunmak için var. Onlara nazik davranmak benim sorumluluğum.”"
         ],
-        "ses": "hikayeler/minik-eller/ses/sayfa-06.m4a",
+        "ses": "hikayeler/minik-eller/ses/sayfa-06.m4a", "video": "video/minik-eller/sayfa-06-flow.mp4",
         "sesZaman": [
           0,
           5.4,
