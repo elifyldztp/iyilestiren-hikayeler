@@ -188,7 +188,7 @@ window.HIKAYELER = [
         "metin": [
           "O günden sonra Yusufi, heyecanlandığında, üzüldüğünde ya da düşüncelere daldığında ellerine küçük görevler vermeye başlamış. Bazen avuçlarını birleştirip derin bir nefes almış, bazen parmaklarıyla havada şekiller çizmiş, bazen de yumuşacık oyuncak ayısına sarılmış."
         ],
-        "ses": "hikayeler/minik-eller/ses/sayfa-07.m4a",
+        "ses": "hikayeler/minik-eller/ses/sayfa-07.m4a", "video": "video/minik-eller/sayfa-07-flow.mp4",
         "sesZaman": [
           0,
           9.43
